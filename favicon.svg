@@ -1,7 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="16" fill="#1c1730"/>
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e6232d" stroke-width="3"/>
-  <!-- Crosshair + F emblem -->
-  <circle cx="32" cy="32" r="18" fill="none" stroke="#fff7eb" stroke-width="2.5" stroke-opacity="0.3"/>
-  <path d="M23 18 H43 V25 H30 V30 H40 V37 H30 V47 H23 Z" fill="#e6232d"/>
+  <text x="32" y="45" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="38" font-weight="900" fill="#e6232d">S</text>
+  <circle cx="48" cy="16" r="5" fill="#39e75f"/>
 </svg>
