@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKIRM · $1 in. $1 per elim. Browser FPS on Solana.</title>
+  <meta name="description" content="Browser FPS on Solana. Drop in with $1 in SOL, earn $1 per elim, and cash out anytime. Free guest arena included." />
+  <meta name="theme-color" content="#1c1730" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="SKIRM · $1 in. $1 per elim." />
+  <meta property="og:description" content="Browser FPS on Solana. Drop into 3D arenas, frag opponents, and play free as guest." />
+  <meta property="og:image" content="/og.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="/og.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1c1730;
+      --cream: #fff9f0;
+      --red: #e6232d;
+      --red-dark: #b8151e;
+      --gold: #f5b82e;
+      --green: #16a34a;
+      --display: "Barlow Condensed", "Anton", sans-serif;
+      --sans: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      color: var(--ink);
+      font-family: var(--sans);
+      background:
+        repeating-linear-gradient(
+          -35deg,
+          #efe9ff 0px,
+          #efe9ff 36px,
+          #e3ecff 36px,
+          #e3ecff 72px,
+          #fde8f4 72px,
+          #fde8f4 108px
+        );
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+    /* Top Bar */
+    .announce {
+      background: var(--ink); color: #fff; text-align: center;
+      padding: 8px 16px; font-size: 13px; font-weight: 700; font-family: var(--mono);
+    }
+    .announce span { color: var(--gold); }
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255, 249, 240, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 3px solid var(--ink);
+    }
+    .nav { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 32px; font-weight: 800; font-style: italic; letter-spacing: -0.02em; }
+    .brand svg { width: 38px; height: 38px; }
+    .nav-links { display: flex; gap: 22px; font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .nav-links a:hover { color: var(--red); }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .ca-pill {
+      font-family: var(--mono); font-size: 12px; font-weight: 700;
+      padding: 7px 12px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; cursor: pointer;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--red); color: #fff; border: 3px solid var(--ink);
+      padding: 10px 22px; font-family: var(--display); font-size: 20px; font-weight: 800;
+      font-style: italic; text-transform: uppercase; letter-spacing: 0.02em;
+      transform: skewX(-8deg); box-shadow: 4px 4px 0 var(--ink); cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .btn:hover { transform: skewX(-8deg) translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+    .btn span { transform: skewX(8deg); display: inline-block; }
+    .btn-ghost { background: #fff; color: var(--ink); }
+
+    /* Hero */
+    .hero { padding: 64px 0 56px; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--ink); color: #fff; padding: 6px 14px; border-radius: 999px;
+      font-family: var(--mono); font-size: 12px; font-weight: 700; margin-bottom: 18px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
+    h1 {
+      font-family: var(--display); font-size: clamp(54px, 7vw, 84px);
+      line-height: 0.95; font-weight: 800; font-style: italic; text-transform: uppercase;
+      letter-spacing: -0.02em; margin-bottom: 18px;
+    }
+    h1 em { color: var(--red); font-style: italic; }
+    .hero-p { font-size: 18px; font-weight: 700; color: #3d365c; max-width: 50ch; margin-bottom: 28px; line-height: 1.5; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .stat-card {
+      background: var(--cream); border: 3px solid var(--ink); border-radius: 14px;
+      padding: 14px 16px; box-shadow: 4px 4px 0 var(--ink);
+    }
+    .stat-k { font-family: var(--mono); font-size: 11px; color: #5b537a; text-transform: uppercase; }
+    .stat-v { font-family: var(--display); font-size: 30px; font-weight: 800; color: var(--ink); line-height: 1.1; margin-top: 2px; }
+
+    /* Arena Preview Card */
+    .arena-card {
+      background: var(--ink); color: #fff; border: 4px solid var(--ink);
+      border-radius: 22px; overflow: hidden; box-shadow: 8px 8px 0 rgba(28,23,48,0.28);
+    }
+    .arena-vis {
+      height: 290px; position: relative; overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(230, 35, 45, 0.35), transparent 65%),
+        linear-gradient(180deg, #251d42 0%, #141024 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px;
+    }
+    .arena-vis h3 { font-family: var(--display); font-size: 42px; font-style: italic; text-transform: uppercase; line-height: 1; margin-bottom: 8px; }
+    .arena-vis p { font-family: var(--mono); font-size: 13px; color: #d8d2ef; margin-bottom: 18px; }
+    .arena-bar {
+      background: var(--cream); color: var(--ink); padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 13px; font-weight: 700;
+    }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .sec-title {
+      font-family: var(--display); font-size: 44px; font-weight: 800; font-style: italic;
+      text-transform: uppercase; margin-bottom: 24px;
+    }
+    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--cream); border: 3px solid var(--ink); border-radius: 18px;
+      padding: 22px; box-shadow: 5px 5px 0 var(--ink);
+    }
+    .card-tag { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--red); margin-bottom: 6px; text-transform: uppercase; }
+    .card h3 { font-family: var(--display); font-size: 28px; font-style: italic; text-transform: uppercase; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: #433c61; font-weight: 700; }
+
+    /* Leaderboard */
+    .lb-box {
+      background: var(--cream); border: 3px solid var(--ink); border-radius: 18px;
+      overflow: hidden; box-shadow: 6px 6px 0 var(--ink);
+    }
+    .lb-head {
+      background: var(--ink); color: #fff; padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 13px; font-weight: 700;
+    }
+    .lb-row {
+      display: grid; grid-template-columns: 60px 1fr 110px 120px; padding: 13px 20px;
+      border-bottom: 2px solid rgba(28,23,48,0.08); font-family: var(--mono); font-size: 14px; font-weight: 700;
+    }
+    .lb-row:last-child { border-bottom: none; }
+    .lb-earn { color: var(--green); text-align: right; }
+
+    /* Join Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(28,23,48,0.75); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; z-index: 60; padding: 20px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 440px; background: var(--cream); border: 4px solid var(--ink);
+      border-radius: 20px; padding: 28px; box-shadow: 8px 8px 0 var(--ink);
+    }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .modal-top h2 { font-family: var(--display); font-size: 32px; font-style: italic; text-transform: uppercase; }
+    .close-x { background: none; border: 2px solid var(--ink); border-radius: 8px; padding: 4px 10px; font-weight: 800; cursor: pointer; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+    .tab {
+      padding: 8px; border: 2px solid var(--ink); border-radius: 10px; background: #fff;
+      font-weight: 800; font-size: 13px; cursor: pointer; text-align: center;
+    }
+    .tab.active { background: var(--ink); color: #fff; }
+    .field { width: 100%; padding: 11px 14px; border: 2px solid var(--ink); border-radius: 10px; font-family: var(--sans); font-weight: 700; margin-bottom: 14px; }
+
+    footer {
+      margin-top: 40px; background: var(--ink); color: #fff; padding: 36px 0;
+    }
+    .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; font-weight: 700; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .cards-3 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announce">SEASON 1 ARENA LIVE · <span>FREE GUEST MODE + 3D BROWSER FPS</span></div>
+
+  <header>
+    <div class="wrap nav">
+      <a href="/" class="brand">
+        <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#1c1730"/><path d="M23 18 H43 V25 H30 V30 H40 V37 H30 V47 H23 Z" fill="#e6232d"/></svg>
+        <span>SKIRM</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#how">How it plays</a>
+        <a href="#maps">Maps</a>
+        <a href="#arsenal">Arsenal</a>
+        <a href="#leaderboard">Leaderboard</a>
+      </nav>
+      <div class="nav-right">
+        <button class="ca-pill" id="ca-btn">$SKIRM · Soon</button>
+        <a href="/play" class="btn"><span>Play Now</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="badge"><span class="dot"></span>BROWSER 3D FPS · SOLANA</div>
+          <h1>$1 in.<br/><em>$1 per elim.</em></h1>
+          <p class="hero-p">Drop into persistent 3D warzone arenas straight in your browser. Loot weapons on the map, take your opponent's $1 stake on every elim, or warm up free against AI bots.</p>
+          <div class="hero-actions">
+            <a href="/play" class="btn"><span>Play Free Arena</span></a>
+            <button class="btn btn-ghost" onclick="openJoin()"><span>Enlist / Log In</span></button>
+          </div>
+          <div class="stats">
+            <div class="stat-card"><div class="stat-k">Online Now</div><div class="stat-v">142</div></div>
+            <div class="stat-card"><div class="stat-k">Skirms Today</div><div class="stat-v">1,840</div></div>
+            <div class="stat-card"><div class="stat-k">Entry Stake</div><div class="stat-v">$1 SOL</div></div>
+          </div>
+        </div>
+
+        <div class="arena-card">
+          <div class="arena-vis">
+            <h3>3D FPS ARENA</h3>
+            <p>WASD Move · Mouse Aim · 1-3 Weapons · Click to Skirm</p>
+            <a href="/play" class="btn"><span>Drop In Now</span></a>
+          </div>
+          <div class="arena-bar">
+            <span>GUEST ARENA · NO WALLET NEEDED</span>
+            <span style="color:var(--green)">● 60 FPS WEBGL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="how">
+      <h2 class="sec-title">How It Plays</h2>
+      <div class="cards-3">
+        <div class="card">
+          <div class="card-tag">01 · DROP IN</div>
+          <h3>Pick a Room</h3>
+          <p>Jump into the free 3D Guest Arena immediately, or stake ~$1 in SOL on paid warzone servers.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">02 · LOOT &amp; SKIRM</div>
+          <h3>Every Skirm Pays</h3>
+          <p>Start with an M9 Pistol, swap to MP7 SMG or Bolt Sniper, and claim your target's $1 stake per elimination.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">03 · EXTRACT</div>
+          <h3>Cash Out Anytime</h3>
+          <p>Extract safely to bank your run profits directly to your Solana wallet, or stay for kill-streak drops.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="maps">
+      <h2 class="sec-title">5 Warzone Maps</h2>
+      <div class="cards-3">
+        <div class="card"><div class="card-tag">180×180M · PAID + FREE</div><h3>Rail Yard</h3><p>Tight lanes between freight wagons built for shotguns and close-quarters flanks.</p></div>
+        <div class="card"><div class="card-tag">180×180M · PAID + FREE</div><h3>Village</h3><p>Open sightlines, sniper rooftops, and high-traffic center supply drop zones.</p></div>
+        <div class="card"><div class="card-tag">288×288M · 24 PLAYERS</div><h3>Tokyo Night</h3><p>Neon alleys, vertical billboards, and 2x XP hot zones after dark.</p></div>
+      </div>
+    </section>
+
+    <section id="arsenal">
+      <h2 class="sec-title">Arsenal &amp; Streaks</h2>
+      <div class="cards-3">
+        <div class="card"><div class="card-tag">WEAPONS</div><h3>5 Guns + Melee</h3><p>M9 Pistol, MP7 SMG, AK Rifle, Pump Shotgun, Bolt Sniper, plus Trench Knife and Skirm Grenades.</p></div>
+        <div class="card"><div class="card-tag">KILL STREAKS</div><h3>3 · 5 · 7 · 10</h3><p>3 Skirms: Resupply. 5 Skirms: Radar Sweep. 7 Skirms: Supply Drop. 10 Skirms: Mortar Strike.</p></div>
+        <div class="card"><div class="card-tag">CROSS-INPUT</div><h3>Desktop &amp; Mobile</h3><p>Keyboard + Mouse, Xbox/PS controller support, and landscape twin-stick touch controls.</p></div>
+      </div>
+    </section>
+
+    <section id="leaderboard">
+      <h2 class="sec-title">Arena Leaderboard</h2>
+      <div class="lb-box">
+        <div class="lb-head"><span>TOP PLAYERS · TODAY</span><span>PAID + PRACTICE</span></div>
+        <div class="lb-row"><span>#1</span><span>kai</span><span>139 frags</span><span class="lb-earn">$143.15</span></div>
+        <div class="lb-row"><span>#2</span><span>solvortex</span><span>94 frags</span><span class="lb-earn">$88.40</span></div>
+        <div class="lb-row"><span>#3</span><span>nexzero</span><span>71 frags</span><span class="lb-earn">$64.20</span></div>
+        <div class="lb-row"><span>#4</span><span>flickshot</span><span>52 frags</span><span class="lb-earn">$47.00</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div>SKIRM · Browser 3D FPS on Solana · skirmfps.live</div>
+      <div style="display:flex;gap:20px;">
+        <a href="/play">Play Arena</a>
+        <a href="https://x.com/SkirmFPS" target="_blank" rel="noopener">@SkirmFPS</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Join Modal -->
+  <div class="modal-bg" id="join-modal">
+    <div class="modal">
+      <div class="modal-top">
+        <h2>Drop Into Skirm</h2>
+        <button class="close-x" onclick="closeJoin()">✕</button>
+      </div>
+      <div class="tabs">
+        <div class="tab active" onclick="setTab('guest', this)">Guest</div>
+        <div class="tab" onclick="setTab('enlist', this)">Enlist</div>
+        <div class="tab" onclick="setTab('login', this)">Log In</div>
+      </div>
+      <input class="field" id="callsign" type="text" placeholder="Enter callsign (optional for Guest)" />
+      <p id="tab-note" style="font-size:13px;color:#5b537a;font-weight:700;margin-bottom:16px;">Play immediately in the 3D WebGL FPS arena against AI bots. No wallet needed.</p>
+      <a href="/play" class="btn" style="width:100%;"><span>Enter 3D Arena</span></a>
+    </div>
+  </div>
+
+  <script>
+    const CA = "";
+    const caBtn = document.getElementById("ca-btn");
+    if (CA) {
+      caBtn.textContent = `$SKIRM · ${CA.slice(0, 4)}…${CA.slice(-4)}`;
+      caBtn.onclick = () => { navigator.clipboard?.writeText(CA); caBtn.textContent = "Copied CA"; setTimeout(() => caBtn.textContent = `$SKIRM · ${CA.slice(0, 4)}…${CA.slice(-4)}`, 1400); };
+    }
+    function openJoin() { document.getElementById("join-modal").classList.add("open"); }
+    function closeJoin() { document.getElementById("join-modal").classList.remove("open"); }
+    function setTab(mode, el) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      el.classList.add("active");
+      const note = document.getElementById("tab-note");
+      if (mode === "guest") note.textContent = "Play immediately in the 3D WebGL FPS arena against AI bots. No wallet needed.";
+      else if (mode === "enlist") note.textContent = "Pick a callsign to practice in Guest Arena now. Paid Solana rooms open at season launch.";
+      else note.textContent = "Enter your callsign to jump straight into the 3D arena.";
+    }
+  </script>
+</body>
+</html>
